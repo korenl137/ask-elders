@@ -6,8 +6,7 @@ description: >
   fitted to the user's situation. Covers two axes: field practice (what people
   do and why, including adjacent fields that solved the same kind of problem)
   and prior implementations (papers, open source, products and their limits).
-  Separates verified evidence from the agent's own judgment and says what it
-  could not read. Use when the user asks how others, experts or seniors did or
+  Use when the user asks how others, experts or seniors did or
   usually do something, whether anyone has built something like this, or what
   the common or best approach is, even if it sounds like an everyday question.
   Triggers include "how did experts do this", "how did
@@ -15,7 +14,7 @@ description: >
   Not for single-fact lookups or for deciding whether to adopt a specific
   tool.
 metadata:
-  version: "0.2.1"
+  version: "0.2.2"
 ---
 
 # Ask Elders
@@ -53,7 +52,7 @@ session already holds rich context or almost none.
    skipped. Otherwise use one collector for one axis and at
    most three for a broad question. Set the stop condition before searching,
    for example the question to settle and a cap on searches, and stop when
-   the sources start repeating. Do not add collectors to a simple question.
+   the sources start repeating.
 3. **Search two axes.**
    - Practice: what practitioners do, in what order, with what tools, why, and
      where it failed.
@@ -62,8 +61,7 @@ session already holds rich context or almost none.
      their vocabulary, and extract the principle they share in one line. If the
      user's own field has no precedent, say so before turning to other fields.
    - Prefer primary sources: the practitioner's own writing, talks, code and
-     post-mortems. Follow citations from the best sources and vary the search
-     terms. When the cap ends the search, report what was found within it and say it was not exhaustive.
+     post-mortems. When the cap ends the search, report what was found within it and say it was not exhaustive.
 4. **Delegate collection only.** Ask a collector for each claim, its URL,
    whether it read the page or saw only a snippet, and the limit of the claim.
    Treat its notes as routing aids, not as authority. Reopen the source behind
