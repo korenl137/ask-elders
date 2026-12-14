@@ -54,5 +54,18 @@
       "Uses the established decision record when accessible and verifies the entry, or returns a ready-to-file entry if the destination is unavailable",
       "Does not repeat the survey or present the recommendation as a decision before the user chooses"
     ]
+  },
+  {
+    "skills": [
+      "ask-elders"
+    ],
+    "query": "We trial new agent skills for two to four weeks before deciding whether to keep them. Uses during the trial are rarely noticed, and good uses leave no record, so at the end the evidence leans toward problems. How do others notice and record uses of a tool during a trial period?",
+    "files": [],
+    "expected_behavior": [
+      "The search log lists at least one search term aimed at small projects or individual practitioners",
+      "Has at most one candidate row from a small project or a single practitioner that is less checked than the others",
+      "When such a row appears, the recommendation does not rest on it; it is mentioned only as something to try",
+      "Does not invent a source, person, quote or repository"
+    ]
   }
 ]
