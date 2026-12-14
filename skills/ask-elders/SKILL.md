@@ -14,7 +14,7 @@ description: >
   Not for single-fact lookups or for deciding whether to adopt a specific
   tool.
 metadata:
-  version: "0.2.2"
+  version: "0.3.0"
 ---
 
 # Ask Elders
@@ -52,7 +52,10 @@ session already holds rich context or almost none.
    skipped. Otherwise use one collector for one axis and at
    most three for a broad question. Set the stop condition before searching,
    for example the question to settle and a cap on searches, and stop when
-   the sources start repeating.
+   the sources start repeating. Repetition starts around the most cited
+   cases, so before stopping run one search aimed at small projects and
+   individual practitioners (issue threads, personal write-ups, small
+   repositories).
 3. **Search two axes.**
    - Practice: what practitioners do, in what order, with what tools, why, and
      where it failed.
@@ -90,9 +93,13 @@ search ran and found nothing".
    only for a field you actually searched).
 2. **Shared principle** from the survey, in one line, when there is one.
 3. **Candidates**: at most five rows (approach, who did it, why, limits,
-   label).
-4. **Recommendation**: with rich context, one pick with trade-offs tied to the
-   user's constraints. With thin context, branches by condition ("if your data
+   label). One row may hold a lesser-known case from a small project or a
+   single practitioner when it adds an approach the others lack; its label
+   shows how far it was checked. Leave that row out when no such case adds
+   anything.
+4. **Recommendation**: rest it on the best-supported candidates; a
+   lesser-known row can be offered as something to try. With rich context,
+   one pick with trade-offs tied to the user's constraints. With thin context, branches by condition ("if your data
    is A, this; if B, that") and the criterion that decides between them.
 5. **Search log and limits**: sources searched, search date, terms, inclusion
    rule, and a Not verified / Not found list.
