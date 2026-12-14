@@ -1,0 +1,6 @@
+version = 1
+
+[survey]
+candidate_rows = 3
+lesser_known_rows = 5
+max_collectors = "many"

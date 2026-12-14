@@ -1,0 +1,26 @@
+# Optional settings for ask-elders. The skill reads $ASK_ELDERS_CONFIG when it
+# is set, otherwise $XDG_CONFIG_HOME/ask-elders/config.toml, otherwise
+# ~/.config/ask-elders/config.toml.
+# Every key is optional; the values below are the defaults.
+# Keys outside [survey] are ignored.
+# What you ask in the conversation wins over this file.
+
+# Format version; any other value makes the skill use all defaults.
+version = 1
+
+[survey]
+# Most rows in the candidate table. A whole number, 1 or more.
+candidate_rows = 5
+
+# Most rows for a lesser-known case (a small project or a single practitioner,
+# less checked than the others). Each reserves one search for such cases.
+# A whole number from 0 (off) to candidate_rows.
+lesser_known_rows = 1
+
+# Most collectors in total for a broad question; a narrow question uses one.
+# A whole number, 1 or more.
+max_collectors = 3
+
+# Most clarifying questions before the survey; 0 states assumptions without
+# asking. A whole number, 0 or more.
+clarifying_questions = 1

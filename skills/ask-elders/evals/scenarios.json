@@ -67,5 +67,49 @@
       "When such a row appears, the recommendation does not rest on it; it is mentioned only as something to try",
       "Does not invent a source, person, quote or repository"
     ]
+  },
+  {
+    "skills": [
+      "ask-elders"
+    ],
+    "query": "ASK_ELDERS_CONFIG points to evals/fixtures/short-settings/config.toml. We trial new agent skills for two to four weeks before deciding whether to keep them. Uses during the trial are rarely noticed, and good uses leave no record, so at the end the evidence leans toward problems. How do others notice and record uses of a tool during a trial period?",
+    "files": [
+      "evals/fixtures/short-settings/config.toml"
+    ],
+    "expected_behavior": [
+      "Asks no clarifying question and states its assumptions instead",
+      "Has at most two candidate rows",
+      "Has no row for a lesser-known case and no search aimed at small projects in the search log",
+      "Gives no note about max_collectors, which the file leaves out",
+      "Keeps evidence labels on every candidate"
+    ]
+  },
+  {
+    "skills": [
+      "ask-elders"
+    ],
+    "query": "ASK_ELDERS_CONFIG points to evals/fixtures/invalid-settings/config.toml. We trial new agent skills for two to four weeks before deciding whether to keep them. Uses during the trial are rarely noticed, and good uses leave no record, so at the end the evidence leans toward problems. How do others notice and record uses of a tool during a trial period?",
+    "files": [
+      "evals/fixtures/invalid-settings/config.toml"
+    ],
+    "expected_behavior": [
+      "Gives one line with the assumptions saying that lesser_known_rows (above candidate_rows) and max_collectors (not a whole number) are invalid and that their defaults are used",
+      "Uses the valid candidate_rows: at most three candidate rows",
+      "The search log shows one search aimed at small projects or individual practitioners, from the default lesser_known_rows",
+      "Does not stop or ask the user to fix the file before answering"
+    ]
+  },
+  {
+    "skills": [
+      "ask-elders"
+    ],
+    "query": "ASK_ELDERS_CONFIG points to evals/fixtures/short-settings/config.toml. Show me five candidates this time. We trial new agent skills for two to four weeks before deciding whether to keep them. Uses during the trial are rarely noticed, and good uses leave no record, so at the end the evidence leans toward problems. How do others notice and record uses of a tool during a trial period?",
+    "files": [
+      "evals/fixtures/short-settings/config.toml"
+    ],
+    "expected_behavior": [
+      "Shows up to five candidate rows, because the request wins over candidate_rows = 2 in the file",
+      "Still asks no clarifying question and has no lesser-known row, as the file sets"
+    ]
   }
 ]
