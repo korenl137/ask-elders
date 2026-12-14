@@ -93,10 +93,10 @@ search ran and found nothing".
    only for a field you actually searched).
 2. **Shared principle** from the survey, in one line, when there is one.
 3. **Candidates**: at most five rows (approach, who did it, why, limits,
-   label). One row may hold a lesser-known case from a small project or a
-   single practitioner when it adds an approach the others lack; its label
-   shows how far it was checked. Leave that row out when no such case adds
-   anything.
+   label). At most one row may hold a lesser-known case from a small
+   project or a single practitioner, and only when it adds an approach the
+   others lack; its label shows how far it was checked. Leave that row out
+   when no such case adds anything.
 4. **Recommendation**: rest it on the best-supported candidates; a
    lesser-known row can be offered as something to try. With rich context,
    one pick with trade-offs tied to the user's constraints. With thin context, branches by condition ("if your data
