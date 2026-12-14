@@ -52,10 +52,10 @@ session already holds rich context or almost none.
    skipped. Otherwise use one collector for one axis and at
    most three for a broad question. Set the stop condition before searching,
    for example the question to settle and a cap on searches, and stop when
-   the sources start repeating. Repetition starts around the most cited
-   cases, so before stopping run one search aimed at small projects and
+   the sources start repeating. Repetition tends to start around the most
+   cited cases, so reserve one search within the cap for small projects and
    individual practitioners (issue threads, personal write-ups, small
-   repositories).
+   repositories), and run it once per survey however the search ends.
 3. **Search two axes.**
    - Practice: what practitioners do, in what order, with what tools, why, and
      where it failed.
@@ -93,14 +93,17 @@ search ran and found nothing".
    only for a field you actually searched).
 2. **Shared principle** from the survey, in one line, when there is one.
 3. **Candidates**: at most five rows (approach, who did it, why, limits,
-   label). At most one row may hold a lesser-known case from a small
-   project or a single practitioner, and only when it adds an approach the
-   others lack; its label shows how far it was checked. Leave that row out
-   when no such case adds anything.
-4. **Recommendation**: rest it on the best-supported candidates; a
-   lesser-known row can be offered as something to try. With rich context,
-   one pick with trade-offs tied to the user's constraints. With thin context, branches by condition ("if your data
-   is A, this; if B, that") and the criterion that decides between them.
+   label). At most one row may hold a lesser-known case, one from a small
+   project or a single practitioner that is less checked than the others,
+   and only when it adds an approach the others lack. Leave that row out
+   when no such case adds anything. A small project as well supported as
+   the others is an ordinary row.
+4. **Recommendation**: choose among the best-supported candidates by fit to
+   the user's constraints. A lesser-known row can be mentioned as something
+   to try beside the recommendation, not as a second pick. With rich
+   context, one pick with trade-offs tied to the user's constraints. With
+   thin context, branches by condition ("if your data is A, this; if B,
+   that") and the criterion that decides between them.
 5. **Search log and limits**: sources searched, search date, terms, inclusion
    rule, and a Not verified / Not found list.
 6. **One closing line**: say what would narrow the answer, and stop.
