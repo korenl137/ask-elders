@@ -14,7 +14,7 @@ description: >
   Not for single-fact lookups or for deciding whether to adopt a specific
   tool.
 metadata:
-  version: "0.4.0"
+  version: "0.4.1"
 ---
 
 # Ask Elders
@@ -97,8 +97,9 @@ is outside the allowed values, say so and keep the value in effect.
      where it failed.
    - Prior implementations: papers, open source, products, and their limits.
    - Also look in adjacent fields that solved the same kind of problem, using
-     their vocabulary, and extract the principle they share in one line. If the
-     user's own field has no precedent, say so before turning to other fields.
+     their vocabulary, and extract the principle they share in one line. Always
+     search the user's own field for direct precedent, within the cap; if it
+     has none, say so before turning to other fields.
    - Prefer primary sources: the practitioner's own writing, talks, code and
      post-mortems. When the cap ends the search, report what was found within it and say it was not exhaustive.
 4. **Delegate collection only.** Ask a collector for each claim, its URL,

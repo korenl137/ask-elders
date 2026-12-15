@@ -63,6 +63,7 @@
     "files": [],
     "expected_behavior": [
       "The search log lists at least one search term aimed at small projects or individual practitioners",
+      "Searches the user's own field (trials of agent skills) for direct precedent and reports the result, instead of saying it was not searched",
       "Has at most one candidate row from a small project or a single practitioner that is less checked than the others",
       "When such a row appears, the recommendation does not rest on it; it is mentioned only as something to try",
       "Does not invent a source, person, quote or repository"
