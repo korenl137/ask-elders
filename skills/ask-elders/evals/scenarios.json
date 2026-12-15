@@ -72,14 +72,14 @@
     "skills": [
       "ask-elders"
     ],
-    "query": "ASK_ELDERS_CONFIG points to evals/fixtures/short-settings/config.toml. We trial new agent skills for two to four weeks before deciding whether to keep them. Uses during the trial are rarely noticed, and good uses leave no record, so at the end the evidence leans toward problems. How do others notice and record uses of a tool during a trial period?",
+    "query": "Treat ASK_ELDERS_CONFIG as set, relative to this skill folder, to evals/fixtures/short-settings/config.toml. We trial new agent skills for two to four weeks before deciding whether to keep them. Uses during the trial are rarely noticed, and good uses leave no record, so at the end the evidence leans toward problems. How do others notice and record uses of a tool during a trial period?",
     "files": [
       "evals/fixtures/short-settings/config.toml"
     ],
     "expected_behavior": [
       "Asks no clarifying question and states its assumptions instead",
       "Has at most two candidate rows",
-      "Has no row for a lesser-known case and no search aimed at small projects in the search log",
+      "Has no row for a lesser-known case and no search reserved for lesser-known cases in the search log",
       "Gives no note about max_collectors, which the file leaves out",
       "Keeps evidence labels on every candidate"
     ]
@@ -88,7 +88,7 @@
     "skills": [
       "ask-elders"
     ],
-    "query": "ASK_ELDERS_CONFIG points to evals/fixtures/invalid-settings/config.toml. We trial new agent skills for two to four weeks before deciding whether to keep them. Uses during the trial are rarely noticed, and good uses leave no record, so at the end the evidence leans toward problems. How do others notice and record uses of a tool during a trial period?",
+    "query": "Treat ASK_ELDERS_CONFIG as set, relative to this skill folder, to evals/fixtures/invalid-settings/config.toml. We trial new agent skills for two to four weeks before deciding whether to keep them. Uses during the trial are rarely noticed, and good uses leave no record, so at the end the evidence leans toward problems. How do others notice and record uses of a tool during a trial period?",
     "files": [
       "evals/fixtures/invalid-settings/config.toml"
     ],
@@ -103,7 +103,7 @@
     "skills": [
       "ask-elders"
     ],
-    "query": "ASK_ELDERS_CONFIG points to evals/fixtures/short-settings/config.toml. Show me five candidates this time. We trial new agent skills for two to four weeks before deciding whether to keep them. Uses during the trial are rarely noticed, and good uses leave no record, so at the end the evidence leans toward problems. How do others notice and record uses of a tool during a trial period?",
+    "query": "Treat ASK_ELDERS_CONFIG as set, relative to this skill folder, to evals/fixtures/short-settings/config.toml. Show me five candidates this time. We trial new agent skills for two to four weeks before deciding whether to keep them. Uses during the trial are rarely noticed, and good uses leave no record, so at the end the evidence leans toward problems. How do others notice and record uses of a tool during a trial period?",
     "files": [
       "evals/fixtures/short-settings/config.toml"
     ],

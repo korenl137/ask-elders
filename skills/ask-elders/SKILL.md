@@ -61,7 +61,8 @@ Before step 1, find the settings file:
 
 Read the keys from the file's `[survey]` table and ignore other keys. A key
 that is absent takes its default silently. Note a file that is not valid TOML
-or whose `version` is not 1, and use all defaults. Note each value that is
+or whose `version` is not 1 (a missing `version` counts as 1), and use all
+defaults. Note each value that is
 not a whole number or is outside its allowed range, and use that key's
 default. Check `lesser_known_rows` against the `candidate_rows` in effect.
 Put all notes in one line with the assumptions (step 1); on a one-search
@@ -69,7 +70,8 @@ answer (step 2), add that line after the answer.
 
 What the user asks in the conversation wins over the file for this request,
 within the same allowed values. A general wish ("more options", "keep it
-short") is not a number: apply it within the settings in effect.
+short") is not a number: apply it within the settings in effect. If a request
+is outside the allowed values, say so and keep the value in effect.
 
 ## Flow
 
