@@ -14,7 +14,7 @@ description: >
   Not for single-fact lookups or for deciding whether to adopt a specific
   tool.
 metadata:
-  version: "0.3.0"
+  version: "0.4.0"
 ---
 
 # Ask Elders
@@ -22,6 +22,7 @@ metadata:
 ## Contents
 
 - Tools
+- Settings
 - Flow
 - Evidence labels
 - Output
@@ -40,22 +41,57 @@ session already holds rich context or almost none.
 | Search and read sources | Web search and a page reader (any one pair) | A clean-text reader for web pages; a code host reader for repositories | Without web access, say so, give only what you know from training, and label every item Judgment. Do not present it as a survey. |
 | Parallel collection | None | A sub-agent that only gathers and reports sources | Gather the sources yourself, one axis at a time. |
 
+## Settings
+
+Four amounts in this skill are settings: `candidate_rows`,
+`lesser_known_rows`, `max_collectors` and `clarifying_questions`. Their
+defaults and allowed values are in [config.example.toml](config.example.toml).
+Evidence labels, the rule against invented sources and the rule that the
+recommendation rests on the best-supported candidates are not settings.
+
+Before step 1, find the settings file:
+
+- If `ASK_ELDERS_CONFIG` is set and not empty, use that path (relative to the
+  working directory). If no file is there, note it and use the defaults; do
+  not fall back to the other paths.
+- Otherwise use `$XDG_CONFIG_HOME/ask-elders/config.toml` when
+  `XDG_CONFIG_HOME` is set and not empty, else
+  `~/.config/ask-elders/config.toml`. No file there means the defaults, with
+  no note.
+
+Read the keys from the file's `[survey]` table and ignore other keys. A key
+that is absent takes its default silently. Note a file that is not valid TOML
+or whose `version` is not 1 (a missing `version` counts as 1), and use all
+defaults. Note each value that is
+not a whole number or is outside its allowed range, and use that key's
+default. Check `lesser_known_rows` against the `candidate_rows` in effect.
+Put all notes in one line with the assumptions (step 1); on a one-search
+answer (step 2), add that line after the answer.
+
+What the user asks in the conversation wins over the file for this request,
+within the same allowed values. A general wish ("more options", "keep it
+short") is not a number: apply it within the settings in effect. If a request
+is outside the allowed values, say so and keep the value in effect.
+
 ## Flow
 
 1. **Read the situation.** Take the goal, audience, constraints and what was
    already tried from the conversation, any file or data the user pointed to,
    and the repository. If a missing item would change the answer, ask at most
-   one question; if it goes unanswered, continue. Put the assumptions you made
+   `clarifying_questions` questions (with zero, ask none); if they go
+   unanswered, continue. Put the assumptions you made
    in the first lines of the answer so the user can correct them in one line.
 2. **Size the work.** A question one search settles gets only the answer, in
    a line, with no mention of this process, and the rest of this skill is
    skipped. Otherwise use one collector for one axis and at
-   most three for a broad question. Set the stop condition before searching,
-   for example the question to settle and a cap on searches, and stop when
+   most `max_collectors` in total for a broad question; when axes outnumber
+   collectors, a collector covers more than one axis. Set the stop condition
+   before searching, for example the question to settle and a cap on searches, and stop when
    the sources start repeating. Repetition tends to start around the most
-   cited cases, so reserve one search within the cap for small projects and
-   individual practitioners (issue threads, personal write-ups, small
-   repositories), and run it once per survey however the search ends.
+   cited cases, so reserve one search within the cap for each
+   lesser-known row allowed (`lesser_known_rows`), aimed at small projects
+   and individual practitioners (issue threads, personal write-ups, small
+   repositories), and run them however the search ends. With zero, skip them.
 3. **Search two axes.**
    - Practice: what practitioners do, in what order, with what tools, why, and
      where it failed.
@@ -92,12 +128,12 @@ search ran and found nothing".
    whether the user's own field has direct precedent (write "none found"
    only for a field you actually searched).
 2. **Shared principle** from the survey, in one line, when there is one.
-3. **Candidates**: at most five rows (approach, who did it, why, limits,
-   label). At most one row may hold a lesser-known case, one from a small
-   project or a single practitioner that is less checked than the others,
-   and only when it adds an approach the others lack. Leave that row out
-   when no such case adds anything. A small project as well supported as
-   the others is an ordinary row.
+3. **Candidates**: at most `candidate_rows` rows (approach, who did it,
+   why, limits, label). At most `lesser_known_rows` of them may hold a
+   lesser-known case, one from a small project or a single practitioner that
+   is less checked than the others, and only when it adds an approach the
+   others lack. Leave such rows out when no such case adds anything. A small
+   project as well supported as the others is an ordinary row.
 4. **Recommendation**: choose among the best-supported candidates by fit to
    the user's constraints. A lesser-known row can be mentioned as something
    to try beside the recommendation, not as a second pick. With rich

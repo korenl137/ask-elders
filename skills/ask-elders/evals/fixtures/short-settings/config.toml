@@ -1,0 +1,6 @@
+version = 1
+
+[survey]
+candidate_rows = 2
+lesser_known_rows = 0
+clarifying_questions = 0

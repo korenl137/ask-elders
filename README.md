@@ -43,3 +43,13 @@ ln -s ~/src/ask-elders/skills/ask-elders ~/.agents/skills/ask-elders    # Codex
 
 Ask in plain words: "how did experts do this?", "has anyone built this?",
 "what's the standard way to show this?"
+
+## Settings
+
+Four amounts have defaults you can change: candidate rows (5), rows for
+lesser-known cases (1), collectors for a broad question (3) and clarifying
+questions (1). Copy [`config.example.toml`](skills/ask-elders/config.example.toml)
+to `$ASK_ELDERS_CONFIG`, `$XDG_CONFIG_HOME/ask-elders/config.toml` or
+`~/.config/ask-elders/config.toml` and edit it. The skill reads the first of
+these whose variable is set (else the last) and does not fall back further.
+What you ask in the conversation wins over the file.
