@@ -28,6 +28,10 @@ and 5 non-asking questions, 3 runs each, first response only) fired the skill on
 13 of 15 asking runs and on none of the 15 non-asking runs, where neighboring
 skills took over.
 
+When running the scenarios, set `ASK_ELDERS_CONFIG` to the absolute path of
+`skills/ask-elders/config.example.toml`, or of the file a case names, so a
+settings file on the machine does not change the result.
+
 ## Install
 
 The skill is the folder `skills/ask-elders/`. It works with any agent that
